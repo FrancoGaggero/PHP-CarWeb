@@ -1,0 +1,44 @@
+# Archivos de configuración local
+components/conf/conf.php
+
+# Imágenes subidas por usuarios
+imgs/*.jpg
+imgs/*.jpeg
+imgs/*.png
+imgs/*.gif
+!imgs/.gitkeep
+
+# Archivos temporales de PHP
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de editor
+*.swp
+*.swo
+*~
+
+# Carpetas de dependencias (si usas Composer)
+vendor/
+node_modules/
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Archivos específicos de Windows
+desktop.ini
+
+# Archivos de PHPStorm/IDE
+.idea/
+*.iml
+
+# Variables de entorno
+.env
+.env.local
