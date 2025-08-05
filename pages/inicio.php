@@ -64,17 +64,18 @@ include_once("../components/include/header.php");
                 <i class="fas fa-car me-2 text-primary"></i>Vehículos Disponibles
             </h2>
             <div class="d-flex gap-2 flex-wrap">
-                <button class="btn btn-outline-primary active" data-filter="all">
+                <a href="inicio.php" class="btn btn-outline-primary <?php echo !isset($_GET['categoria']) ? 'active' : ''; ?>">
                     <i class="fas fa-th me-1"></i>Todos
-                </button>
+                </a>
                 <?php
                 $cat_query = "SELECT * FROM categorias_vehiculos";
                 $cat_result = mysqli_query($con, $cat_query);
                 while($categoria = mysqli_fetch_array($cat_result)) {
+                    $active = (isset($_GET['categoria']) && $_GET['categoria'] == $categoria['id_categoria_vehiculo']) ? 'active' : '';
                     echo "
-                        <button class='btn btn-outline-primary' data-filter='cat_{$categoria['id_categoria_vehiculo']}'>
+                        <a href='inicio.php?categoria={$categoria['id_categoria_vehiculo']}' class='btn btn-outline-primary {$active}'>
                             <i class='fas fa-tag me-1'></i>{$categoria['nombre']}
-                        </button>
+                        </a>
                     ";
                 }
                 ?>
@@ -83,12 +84,19 @@ include_once("../components/include/header.php");
 
         <div class="row" id="publicaciones-container">
             <?php
+            // Construir consulta con filtro opcional de categoría
             $consulta = "SELECT p.*, c.nombre as categoria_nombre, u.nombre as usuario_nombre 
                         FROM publicaciones p 
                         LEFT JOIN categorias_vehiculos c ON p.fk_categoria_vehiculo = c.id_categoria_vehiculo 
-                        LEFT JOIN usuarios u ON p.fk_usuario = u.id_usuario 
-                        ORDER BY p.fecha DESC 
-                        LIMIT 12";
+                        LEFT JOIN usuarios u ON p.fk_usuario = u.id_usuario";
+            
+            // Agregar filtro de categoría si se especifica
+            if(isset($_GET['categoria']) && is_numeric($_GET['categoria'])) {
+                $categoria_filtro = intval($_GET['categoria']);
+                $consulta .= " WHERE p.fk_categoria_vehiculo = {$categoria_filtro}";
+            }
+            
+            $consulta .= " ORDER BY p.fecha DESC LIMIT 12";
             
             $resultado = mysqli_query($con, $consulta);
             
@@ -110,7 +118,7 @@ include_once("../components/include/header.php");
                     $usuario = htmlspecialchars($publicacion['usuario_nombre'] ?? 'Usuario');
                     
                     echo "
-                        <div class='col-lg-4 col-md-6 mb-4' data-category='cat_{$publicacion['fk_categoria_vehiculo']}'>
+                        <div class='col-lg-4 col-md-6 mb-4'>
                             <div class='card h-100'>
                                 <div class='position-relative'>
                                     <img src='{$imagen}' class='card-img-top' alt='" . htmlspecialchars($titulo) . "'>

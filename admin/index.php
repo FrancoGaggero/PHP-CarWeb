@@ -227,11 +227,11 @@ foreach($stats_queries as $key => $query) {
                                                    class="btn btn-outline-info" title="Ver">
                                                     <i class="fas fa-eye"></i>
                                                 </a>
-                                                <button type="button" class="btn btn-outline-danger" 
-                                                        href="acciones/eliminar_publicacion.php?id=<?php echo $pub['id_publicacion']; ?>" 
-                                                        title="Eliminar">
+                                                <a href="acciones/eliminar_publicacion.php?id=<?php echo $pub['id_publicacion']; ?>" 
+                                                   class="btn btn-outline-danger" title="Eliminar"
+                                                   onclick="return confirm('¿Estás seguro de eliminar esta publicación?')">
                                                     <i class="fas fa-trash"></i>
-                                                </button>
+                                                </a>
                                             </div>
                                         </td>
                                     </tr>
@@ -313,11 +313,11 @@ foreach($stats_queries as $key => $query) {
                                                                     <i class="fas fa-edit"></i>
                                                                 </a>
                                                                 <?php if($cat['total_publicaciones'] == 0): ?>
-                                                                <button type="button" class="btn btn-outline-danger" 
-                                                                        href="baja/eliminar_cat.php?id=<?php echo $cat['id_categoria_vehiculo']; ?>" 
-                                                                        title="Eliminar">
+                                                                <a href="baja/eliminar_cat.php?id=<?php echo $cat['id_categoria_vehiculo']; ?>" 
+                                                                   class="btn btn-outline-danger" title="Eliminar"
+                                                                   onclick="return confirm('¿Estás seguro de eliminar esta categoría?')">
                                                                     <i class="fas fa-trash"></i>
-                                                                </button>
+                                                                </a>
                                                                 <?php else: ?>
                                                                 <button type="button" class="btn btn-outline-secondary" 
                                                                         disabled title="No se puede eliminar (tiene publicaciones)">
@@ -388,16 +388,16 @@ foreach($stats_queries as $key => $query) {
                                         <td>
                                             <?php if($user['id_usuario'] != $_SESSION['id_usuario']): ?>
                                                 <div class="btn-group btn-group-sm">
-                                                    <button type="button" class="btn btn-outline-warning" 
-                                                            href="acciones/cambiar_rol.php?id=<?php echo $user['id_usuario']; ?>" 
-                                                            title="Cambiar Rol">
+                                                    <a href="acciones/cambiar_rol.php?id=<?php echo $user['id_usuario']; ?>" 
+                                                       class="btn btn-outline-warning" title="Cambiar Rol"
+                                                       onclick="return confirm('¿Deseas cambiar el rol de este usuario?')">
                                                         <i class="fas fa-user-cog"></i>
-                                                    </button>
-                                                    <button type="button" class="btn btn-outline-danger" 
-                                                            href="acciones/eliminar_usuario.php?id=<?php echo $user['id_usuario']; ?>" 
-                                                            title="Eliminar Usuario">
+                                                    </a>
+                                                    <a href="acciones/eliminar_usuario.php?id=<?php echo $user['id_usuario']; ?>" 
+                                                       class="btn btn-outline-danger" title="Eliminar Usuario"
+                                                       onclick="return confirm('¿Estás seguro de eliminar este usuario? Se eliminarán todas sus publicaciones.')">
                                                         <i class="fas fa-user-minus"></i>
-                                                    </button>
+                                                    </a>
                                                 </div>
                                             <?php else: ?>
                                                 <span class="badge bg-success">Tu cuenta</span>
