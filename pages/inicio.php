@@ -25,7 +25,7 @@ include_once("../components/include/header.php");
             <a href="../user/alta/nueva_publicacion.php" class="btn btn-success btn-lg me-3">
                 <i class="fas fa-plus"></i>Publicar Vehículo
             </a>
-            <a href="#publicaciones" class="btn btn-outline-primary btn-lg">
+            <a href="#vehiculos-disponibles" class="btn btn-outline-primary btn-lg">
                 <i class="fas fa-search"></i>Ver Vehículos
             </a>
         <?php endif; ?>
@@ -58,7 +58,7 @@ include_once("../components/include/header.php");
     </div>
 
     <!-- Vehículos Disponibles -->
-    <div class="content-wrapper">
+    <div class="content-wrapper" id="vehiculos-disponibles">
         <div class="text-center mb-4">
             <h2>
                 <i class="fas fa-car me-2 text-primary"></i>Vehículos Disponibles

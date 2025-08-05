@@ -33,6 +33,7 @@ foreach($stats_queries as $key => $query) {
         switch($_GET['success']) {
             case 'categoria_creada': echo 'Categoría creada exitosamente'; break;
             case 'categoria_eliminada': echo 'Categoría eliminada exitosamente'; break;
+            case 'categoria_modificada': echo 'Categoría modificada exitosamente'; break;
             case 'publicacion_eliminada': echo 'Publicación eliminada exitosamente'; break;
             case 'publicacion_creada': echo 'Publicación creada exitosamente'; break;
             case 'usuario_eliminado': echo 'Usuario eliminado exitosamente'; break;
@@ -140,12 +141,6 @@ foreach($stats_queries as $key => $query) {
                         <button class="nav-link" id="categorias-tab" data-bs-toggle="tab" 
                                 data-bs-target="#categorias" type="button" role="tab">
                             <i class="fas fa-tags me-2"></i>Gestionar Categorías
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="usuarios-tab" data-bs-toggle="tab" 
-                                data-bs-target="#usuarios" type="button" role="tab">
-                            <i class="fas fa-users me-2"></i>Gestionar Usuarios
                         </button>
                     </li>
                 </ul>
@@ -334,79 +329,6 @@ foreach($stats_queries as $key => $query) {
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Tab: Gestionar Usuarios -->
-                    <div class="tab-pane fade" id="usuarios" role="tabpanel">
-                        <h5 class="mb-4">
-                            <i class="fas fa-users me-2"></i>Gestión de Usuarios
-                        </h5>
-                        
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead class="table-dark">
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Nombre</th>
-                                        <th>Email</th>
-                                        <th>Rol</th>
-                                        <th>Publicaciones</th>
-                                        <th>Registro</th>
-                                        <th>Acciones</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php
-                                    $users_query = "SELECT u.*, t.rol, COUNT(p.id_publicacion) as total_publicaciones
-                                                   FROM usuarios u 
-                                                   LEFT JOIN tipos_usuarios t ON u.fk_tipo_usuario = t.id_tipo_usuario
-                                                   LEFT JOIN publicaciones p ON u.id_usuario = p.fk_usuario
-                                                   GROUP BY u.id_usuario
-                                                   ORDER BY u.id_usuario DESC";
-                                    $users_result = mysqli_query($con, $users_query);
-                                    
-                                    while($user = mysqli_fetch_assoc($users_result)):
-                                    ?>
-                                    <tr>
-                                        <td><?php echo $user['id_usuario']; ?></td>
-                                        <td><?php echo $user['nombre']; ?></td>
-                                        <td><?php echo $user['mail']; ?></td>
-                                        <td>
-                                            <span class="badge <?php echo $user['rol'] == 'admin' ? 'bg-danger' : 'bg-primary'; ?>">
-                                                <?php echo $user['rol']; ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span class="badge bg-info">
-                                                <?php echo $user['total_publicaciones']; ?>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <small class="text-muted">Usuario #<?php echo $user['id_usuario']; ?></small>
-                                        </td>
-                                        <td>
-                                            <?php if($user['id_usuario'] != $_SESSION['id_usuario']): ?>
-                                                <div class="btn-group btn-group-sm">
-                                                    <a href="acciones/cambiar_rol.php?id=<?php echo $user['id_usuario']; ?>" 
-                                                       class="btn btn-outline-warning" title="Cambiar Rol"
-                                                       onclick="return confirm('¿Deseas cambiar el rol de este usuario?')">
-                                                        <i class="fas fa-user-cog"></i>
-                                                    </a>
-                                                    <a href="acciones/eliminar_usuario.php?id=<?php echo $user['id_usuario']; ?>" 
-                                                       class="btn btn-outline-danger" title="Eliminar Usuario"
-                                                       onclick="return confirm('¿Estás seguro de eliminar este usuario? Se eliminarán todas sus publicaciones.')">
-                                                        <i class="fas fa-user-minus"></i>
-                                                    </a>
-                                                </div>
-                                            <?php else: ?>
-                                                <span class="badge bg-success">Tu cuenta</span>
-                                            <?php endif; ?>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                </tbody>
-                            </table>
                         </div>
                     </div>
                 </div>
