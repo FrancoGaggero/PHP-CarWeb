@@ -1,4 +1,4 @@
-<?php  
+:<?php  
 $page_title = "Registro e Inicio de Sesión - CarWeb";
 include_once("../components/include/header.php");
 ?>
@@ -8,7 +8,7 @@ include_once("../components/include/header.php");
         <div class="col-lg-10">
             <div class="row">
                 <!-- Formulario de Registro -->
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 mb-4" id="registro-section">
                     <div class="content-wrapper">
                         <div class="text-center mb-4">
                             <div class="mb-3">
@@ -64,9 +64,6 @@ include_once("../components/include/header.php");
                                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
                                     <input id="contra_uno" name="contra_uno" type="password" required class="form-control" 
                                            placeholder="Mínimo 6 caracteres" minlength="6">
-                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword1">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
                                 </div>
                                 <div class="form-text">La contraseña debe tener al menos 6 caracteres</div>
                             </div>
@@ -77,9 +74,6 @@ include_once("../components/include/header.php");
                                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
                                     <input id="contra_dos" name="contra_dos" type="password" required class="form-control" 
                                            placeholder="Repite tu contraseña">
-                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword2">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
                                 </div>
                                 <div id="passwordMatch" class="form-text"></div>
                             </div>
@@ -91,7 +85,7 @@ include_once("../components/include/header.php");
                             <div class="text-center mt-3">
                                 <small class="text-muted">
                                     ¿Ya tienes cuenta? 
-                                    <a href="#" onclick="showLogin()" class="text-primary text-decoration-none">Inicia sesión aquí</a>
+                                    <a href="#login-section" class="text-primary text-decoration-none">Inicia sesión aquí</a>
                                 </small>
                             </div>
                         </form>
@@ -99,7 +93,7 @@ include_once("../components/include/header.php");
                 </div>
 
                 <!-- Formulario de Inicio de Sesión -->
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 mb-4" id="login-section">
                     <div class="content-wrapper">
                         <div class="text-center mb-4">
                             <div class="mb-3">
@@ -140,9 +134,6 @@ include_once("../components/include/header.php");
                                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
                                     <input id="clave" name="clave" type="password" required class="form-control" 
                                            placeholder="Tu contraseña">
-                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword3">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
                                 </div>
                             </div>
                             
@@ -153,7 +144,7 @@ include_once("../components/include/header.php");
                             <div class="text-center mt-3">
                                 <small class="text-muted">
                                     ¿No tienes cuenta? 
-                                    <a href="#" onclick="showRegister()" class="text-success text-decoration-none">Regístrate aquí</a>
+                                    <a href="#registro-section" class="text-success text-decoration-none">Regístrate aquí</a>
                                 </small>
                             </div>
                         </form>
@@ -163,82 +154,6 @@ include_once("../components/include/header.php");
         </div>
     </div>
 </div>
-
-<script>
-// Toggle password visibility
-function togglePasswordVisibility(inputId, buttonId) {
-    const input = document.getElementById(inputId);
-    const button = document.getElementById(buttonId);
-    const icon = button.querySelector('i');
-    
-    if (input.type === 'password') {
-        input.type = 'text';
-        icon.classList.remove('fa-eye');
-        icon.classList.add('fa-eye-slash');
-    } else {
-        input.type = 'password';
-        icon.classList.remove('fa-eye-slash');
-        icon.classList.add('fa-eye');
-    }
-}
-
-// Event listeners for password toggles
-document.getElementById('togglePassword1')?.addEventListener('click', () => {
-    togglePasswordVisibility('contra_uno', 'togglePassword1');
-});
-
-document.getElementById('togglePassword2')?.addEventListener('click', () => {
-    togglePasswordVisibility('contra_dos', 'togglePassword2');
-});
-
-document.getElementById('togglePassword3')?.addEventListener('click', () => {
-    togglePasswordVisibility('clave', 'togglePassword3');
-});
-
-// Password match validation
-document.getElementById('contra_dos')?.addEventListener('input', function() {
-    const password1 = document.getElementById('contra_uno').value;
-    const password2 = this.value;
-    const matchDiv = document.getElementById('passwordMatch');
-    
-    if (password2 === '') {
-        matchDiv.textContent = '';
-        matchDiv.className = 'form-text';
-    } else if (password1 === password2) {
-        matchDiv.textContent = '✓ Las contraseñas coinciden';
-        matchDiv.className = 'form-text text-success';
-    } else {
-        matchDiv.textContent = '✗ Las contraseñas no coinciden';
-        matchDiv.className = 'form-text text-danger';
-    }
-});
-
-// Form validation
-document.getElementById('registroForm')?.addEventListener('submit', function(e) {
-    const password1 = document.getElementById('contra_uno').value;
-    const password2 = document.getElementById('contra_dos').value;
-    
-    if (password1 !== password2) {
-        e.preventDefault();
-        alert('Las contraseñas no coinciden');
-    }
-});
-
-// Smooth scroll and responsive behavior
-function showLogin() {
-    document.querySelector('.col-md-6:nth-child(2)').scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
-}
-
-function showRegister() {
-    document.querySelector('.col-md-6:first-child').scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
-}
-</script>
 
 <?php
 include_once("../components/include/footer.php");
@@ -287,61 +202,6 @@ include_once("../components/include/footer.php");
         </div>
     </div>
 </div>
-
-<script>
-// Mostrar/ocultar contraseñas
-document.querySelectorAll('[id^="togglePassword"]').forEach(button => {
-    button.addEventListener('click', function() {
-        const input = this.closest('.input-group').querySelector('input');
-        const icon = this.querySelector('i');
-        
-        if (input.type === 'password') {
-            input.type = 'text';
-            icon.className = 'fas fa-eye-slash';
-        } else {
-            input.type = 'password';
-            icon.className = 'fas fa-eye';
-        }
-    });
-});
-
-// Validación de contraseñas coincidentes
-document.getElementById('contra_dos').addEventListener('input', function() {
-    const password1 = document.getElementById('contra_uno').value;
-    const password2 = this.value;
-    const matchDiv = document.getElementById('passwordMatch');
-    
-    if (password2.length > 0) {
-        if (password1 === password2) {
-            matchDiv.innerHTML = '<i class="fas fa-check-circle text-success"></i> Las contraseñas coinciden';
-            matchDiv.className = 'form-text text-success';
-        } else {
-            matchDiv.innerHTML = '<i class="fas fa-times-circle text-danger"></i> Las contraseñas no coinciden';
-            matchDiv.className = 'form-text text-danger';
-        }
-    } else {
-        matchDiv.innerHTML = '';
-    }
-});
-
-// Validación del formulario de registro
-document.getElementById('registroForm').addEventListener('submit', function(e) {
-    const password1 = document.getElementById('contra_uno').value;
-    const password2 = document.getElementById('contra_dos').value;
-    
-    if (password1 !== password2) {
-        e.preventDefault();
-        alert('Las contraseñas no coinciden');
-        return false;
-    }
-    
-    if (password1.length < 6) {
-        e.preventDefault();
-        alert('La contraseña debe tener al menos 6 caracteres');
-        return false;
-    }
-});
-</script>
 
 <?php
 include_once("../components/include/footer.php");

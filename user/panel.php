@@ -246,8 +246,7 @@ $user_stats = mysqli_fetch_assoc($stats_result);
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <a href="eliminar.php?id=<?php echo $pub['id_publicacion']; ?>" 
-                                               class="btn btn-outline-danger" title="Eliminar"
-                                               onclick="return confirm('¿Estás seguro de eliminar esta publicación?')">
+                                               class="btn btn-outline-danger" title="Eliminar">
                                                 <i class="fas fa-trash"></i>
                                             </a>
                                         </div>

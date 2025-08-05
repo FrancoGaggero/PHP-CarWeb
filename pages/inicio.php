@@ -187,41 +187,6 @@ include_once("../components/include/header.php");
 </div>
 <?php endif; ?>
 
-<script>
-// Filtro de categorías moderno
-document.querySelectorAll('[data-filter]').forEach(button => {
-    button.addEventListener('click', function() {
-        // Remover clase active de todos los botones
-        document.querySelectorAll('[data-filter]').forEach(btn => btn.classList.remove('active'));
-        // Agregar clase active al botón clickeado
-        this.classList.add('active');
-        
-        const category = this.dataset.filter;
-        const publications = document.querySelectorAll('[data-category]');
-        
-        publications.forEach(pub => {
-            const pubCategory = pub.dataset.category;
-            if (category === 'all' || category === pubCategory) {
-                pub.style.display = 'block';
-                pub.classList.add('fade-in-up');
-            } else {
-                pub.style.display = 'none';
-            }
-        });
-    });
-});
-
-// Animación de entrada
-document.addEventListener('DOMContentLoaded', function() {
-    const cards = document.querySelectorAll('.card');
-    cards.forEach((card, index) => {
-        setTimeout(() => {
-            card.classList.add('fade-in-up');
-        }, index * 100);
-    });
-});
-</script>
-
 <?php
 include_once("../components/include/footer.php");
 ?>

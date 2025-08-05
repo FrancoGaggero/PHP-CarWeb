@@ -171,49 +171,4 @@ if(!isset($_SESSION['fk_tipo_usuario']) || $_SESSION['fk_tipo_usuario'] != 1) {
     </div>
 </div>
 
-<script>
-// Contador de caracteres para la descripción
-document.getElementById('descripcion').addEventListener('input', function() {
-    const count = this.value.length;
-    document.getElementById('charCount').textContent = count;
-    
-    if(count < 20) {
-        document.getElementById('charCount').style.color = 'red';
-    } else if(count > 950) {
-        document.getElementById('charCount').style.color = 'orange';
-    } else {
-        document.getElementById('charCount').style.color = 'green';
-    }
-});
-
-// Preview de imagen
-document.getElementById('media').addEventListener('change', function() {
-    const file = this.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            document.getElementById('previewImg').src = e.target.result;
-            document.getElementById('imagePreview').style.display = 'block';
-        }
-        reader.readAsDataURL(file);
-        
-        // Validar tamaño del archivo
-        if (file.size > 5 * 1024 * 1024) {
-            alert('El archivo es muy grande. Máximo 5MB permitido.');
-            this.value = '';
-            document.getElementById('imagePreview').style.display = 'none';
-        }
-    }
-});
-
-// Inicializar contador
-document.addEventListener('DOMContentLoaded', function() {
-    const textarea = document.getElementById('descripcion');
-    if(textarea.value) {
-        const count = textarea.value.length;
-        document.getElementById('charCount').textContent = count;
-    }
-});
-</script>
-
 <?php include_once("../../components/include/footer.php"); ?>

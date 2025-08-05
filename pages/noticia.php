@@ -100,13 +100,13 @@ $publicacion = mysqli_fetch_assoc($resultado);
             </div>
             <div class="card-body text-center">
                 <div class="d-grid gap-2">
-                    <button class="btn btn-success btn-lg" onclick="contactarVendedor()">
+                    <button class="btn btn-success btn-lg" disabled>
                         <i class="fas fa-phone me-2"></i>Contactar Vendedor
                     </button>
-                    <button class="btn btn-outline-primary" onclick="compartirPublicacion()">
+                    <button class="btn btn-outline-primary" disabled>
                         <i class="fas fa-share-alt me-2"></i>Compartir
                     </button>
-                    <button class="btn btn-outline-danger" onclick="reportarPublicacion()">
+                    <button class="btn btn-outline-danger" disabled>
                         <i class="fas fa-flag me-2"></i>Reportar
                     </button>
                 </div>
@@ -167,7 +167,7 @@ $publicacion = mysqli_fetch_assoc($resultado);
                 </div>
                 
                 <div class="d-grid">
-                    <button class="btn btn-outline-primary btn-sm" onclick="verPerfilVendedor()">
+                    <button class="btn btn-outline-primary btn-sm" disabled>
                         <i class="fas fa-eye me-2"></i>Ver Perfil del Vendedor
                     </button>
                 </div>
@@ -267,38 +267,6 @@ $publicacion = mysqli_fetch_assoc($resultado);
         </div>
     </div>
 </div>
-
-<!-- Scripts JavaScript -->
-<script>
-function contactarVendedor() {
-    alert('Función de contacto aún no implementada. En una versión completa, aquí se mostraría la información de contacto del vendedor.');
-}
-
-function compartirPublicacion() {
-    if (navigator.share) {
-        navigator.share({
-            title: 'Vehículo en CarWeb',
-            text: 'Mira este vehículo que encontré en CarWeb',
-            url: window.location.href
-        });
-    } else {
-        // Fallback para navegadores que no soportan Web Share API
-        navigator.clipboard.writeText(window.location.href).then(function() {
-            alert('Enlace copiado al portapapeles');
-        });
-    }
-}
-
-function reportarPublicacion() {
-    if(confirm('¿Deseas reportar esta publicación? Un administrador revisará tu reporte.')) {
-        alert('Reporte enviado. Gracias por ayudarnos a mantener la plataforma segura.');
-    }
-}
-
-function verPerfilVendedor() {
-    alert('Función de perfil de vendedor aún no implementada.');
-}
-</script>
 
 <?php
 include_once("../components/include/footer.php");

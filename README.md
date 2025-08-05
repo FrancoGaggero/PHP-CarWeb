@@ -17,7 +17,7 @@ Sistema web completo para la compra y venta de vehículos desarrollado en PHP co
 
 - **Backend**: PHP 8.2
 - **Base de datos**: MySQL/MariaDB
-- **Frontend**: HTML5, CSS3, JavaScript
+- **Frontend**: HTML5, CSS3, Bootstrap 5
 - **Framework CSS**: Bootstrap 5 (CDN)
 - **Iconos**: Font Awesome
 - **Servidor**: Apache (XAMPP)

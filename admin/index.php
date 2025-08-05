@@ -228,7 +228,7 @@ foreach($stats_queries as $key => $query) {
                                                     <i class="fas fa-eye"></i>
                                                 </a>
                                                 <button type="button" class="btn btn-outline-danger" 
-                                                        onclick="eliminarPublicacion(<?php echo $pub['id_publicacion']; ?>)" 
+                                                        href="acciones/eliminar_publicacion.php?id=<?php echo $pub['id_publicacion']; ?>" 
                                                         title="Eliminar">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
@@ -314,7 +314,7 @@ foreach($stats_queries as $key => $query) {
                                                                 </a>
                                                                 <?php if($cat['total_publicaciones'] == 0): ?>
                                                                 <button type="button" class="btn btn-outline-danger" 
-                                                                        onclick="eliminarCategoria(<?php echo $cat['id_categoria_vehiculo']; ?>)" 
+                                                                        href="baja/eliminar_cat.php?id=<?php echo $cat['id_categoria_vehiculo']; ?>" 
                                                                         title="Eliminar">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
@@ -389,12 +389,12 @@ foreach($stats_queries as $key => $query) {
                                             <?php if($user['id_usuario'] != $_SESSION['id_usuario']): ?>
                                                 <div class="btn-group btn-group-sm">
                                                     <button type="button" class="btn btn-outline-warning" 
-                                                            onclick="cambiarRol(<?php echo $user['id_usuario']; ?>)" 
+                                                            href="acciones/cambiar_rol.php?id=<?php echo $user['id_usuario']; ?>" 
                                                             title="Cambiar Rol">
                                                         <i class="fas fa-user-cog"></i>
                                                     </button>
                                                     <button type="button" class="btn btn-outline-danger" 
-                                                            onclick="eliminarUsuario(<?php echo $user['id_usuario']; ?>)" 
+                                                            href="acciones/eliminar_usuario.php?id=<?php echo $user['id_usuario']; ?>" 
                                                             title="Eliminar Usuario">
                                                         <i class="fas fa-user-minus"></i>
                                                     </button>
@@ -414,33 +414,6 @@ foreach($stats_queries as $key => $query) {
         </div>
     </div>
 </div>
-
-<!-- Scripts JavaScript -->
-<script>
-function eliminarPublicacion(id) {
-    if(confirm('¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer.')) {
-        window.location.href = 'acciones/eliminar_publicacion.php?id=' + id;
-    }
-}
-
-function eliminarCategoria(id) {
-    if(confirm('¿Estás seguro de que deseas eliminar esta categoría?')) {
-        window.location.href = 'baja/eliminar_cat.php?id=' + id;
-    }
-}
-
-function eliminarUsuario(id) {
-    if(confirm('¿Estás seguro de que deseas eliminar este usuario? Se eliminarán también todas sus publicaciones.')) {
-        window.location.href = 'acciones/eliminar_usuario.php?id=' + id;
-    }
-}
-
-function cambiarRol(id) {
-    if(confirm('¿Deseas cambiar el rol de este usuario?')) {
-        window.location.href = 'acciones/cambiar_rol.php?id=' + id;
-    }
-}
-</script>
 
 <?php
 include_once("../components/include/footer.php");
