@@ -98,19 +98,6 @@ $publicacion = mysqli_fetch_assoc($resultado);
                     $<?php echo number_format($publicacion['precio']); ?>
                 </h3>
             </div>
-            <div class="card-body text-center">
-                <div class="d-grid gap-2">
-                    <button class="btn btn-success btn-lg" disabled>
-                        <i class="fas fa-phone me-2"></i>Contactar Vendedor
-                    </button>
-                    <button class="btn btn-outline-primary" disabled>
-                        <i class="fas fa-share-alt me-2"></i>Compartir
-                    </button>
-                    <button class="btn btn-outline-danger" disabled>
-                        <i class="fas fa-flag me-2"></i>Reportar
-                    </button>
-                </div>
-            </div>
         </div>
         
         <!-- Información del vehículo -->
@@ -164,12 +151,6 @@ $publicacion = mysqli_fetch_assoc($resultado);
                         <h6 class="mb-0"><?php echo $publicacion['usuario_nombre']; ?></h6>
                         <small class="text-muted">Vendedor verificado</small>
                     </div>
-                </div>
-                
-                <div class="d-grid">
-                    <button class="btn btn-outline-primary btn-sm" disabled>
-                        <i class="fas fa-eye me-2"></i>Ver Perfil del Vendedor
-                    </button>
                 </div>
             </div>
         </div>
