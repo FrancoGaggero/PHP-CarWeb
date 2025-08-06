@@ -1,11 +1,20 @@
 <?php 
-session_start();
+// Verificar si la sesión ya está iniciada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $page_title = "Nueva Publicación - CarWeb";
 require_once("../../components/conf/conf.php");
 
 // Verificar que el usuario esté logueado
 if(!isset($_SESSION['id_usuario'])) {
     header("Location: ../../pages/registro.php?reg=required");
+    exit();
+}
+
+// Verificar que el usuario NO sea administrador
+if(isset($_SESSION['fk_tipo_usuario']) && $_SESSION['fk_tipo_usuario'] == 1) {
+    header("Location: ../../admin/index.php?error=acceso_denegado");
     exit();
 }
 ?>

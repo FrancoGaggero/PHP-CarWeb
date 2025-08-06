@@ -9,6 +9,12 @@ if(!isset($_SESSION['id_usuario'])) {
     exit();
 }
 
+// Si es administrador, redirigir al panel de admin
+if(isset($_SESSION['fk_tipo_usuario']) && $_SESSION['fk_tipo_usuario'] == 1) {
+    header("Location: ../admin/index.php");
+    exit();
+}
+
 // Obtener información del usuario
 $user_id = $_SESSION['id_usuario'];
 $user_query = "SELECT u.*, t.rol FROM usuarios u 

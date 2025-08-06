@@ -8,10 +8,11 @@ Sistema web completo para la compra y venta de vehículos desarrollado en PHP co
 - **CRUD completo** de publicaciones de vehículos
 - **Panel de administración** con estadísticas
 - **Panel de usuario** personalizado
-- **Sistema de categorías** de vehículos
+- **Sistema de categorías** de vehículos (solo creación para admin)
 - **Subida y gestión de imágenes**
 - **Diseño responsive** con Bootstrap 5
 - **Seguridad robusta** con prepared statements
+- **Sin dependencias de JavaScript** (funcionalidad 100% server-side)
 
 ## 🛠️ Tecnologías
 
@@ -44,7 +45,6 @@ Sistema web completo para la compra y venta de vehículos desarrollado en PHP co
 ```
 CarWeb/
 ├── admin/                  # Panel de administración
-│   ├── acciones/          # Acciones administrativas
 │   ├── alta/              # Crear registros
 │   └── index.php          # Dashboard admin
 ├── asset/css/             # Estilos personalizados
@@ -62,9 +62,8 @@ CarWeb/
 ## 👥 Roles de Usuario
 
 ### Administrador
-- Gestión completa de publicaciones
-- Administración de usuarios
-- Gestión de categorías
+- Gestión de publicaciones (ver y eliminar)
+- Gestión de categorías (solo creación)
 - Estadísticas del sistema
 
 ### Usuario
@@ -100,10 +99,8 @@ CarWeb/
 
 ### Administradores
 - [x] Dashboard con estadísticas
-- [x] Gestión de usuarios (crear, eliminar, cambiar roles)
 - [x] Gestión de publicaciones (ver, eliminar)
-- [x] Gestión de categorías (crear, editar, eliminar)
-- [x] Crear publicaciones para cualquier usuario
+- [x] Gestión de categorías (crear únicamente)
 
 ### Sistema
 - [x] Subida y validación de imágenes

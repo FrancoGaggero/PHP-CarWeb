@@ -68,19 +68,19 @@ require_once("../components/conf/conf.php");
                             </li>
                         <?php else: ?>
                             <!-- Usuario logueado -->
-                            <li class="nav-item">
-                                <a href="../user/panel.php" class="nav-link">
-                                    <i class="fas fa-user me-1"></i> <?php echo $_SESSION['nombre']; ?>
-                                    <?php if($_SESSION['fk_tipo_usuario'] == 1): ?>
-                                        <span class="badge bg-primary ms-1">Admin</span>
-                                    <?php endif; ?>
-                                </a>
-                            </li>
-                            
                             <?php if($_SESSION['fk_tipo_usuario'] == 1): ?>
+                                <!-- Administrador -->
                                 <li class="nav-item">
                                     <a href="../admin/index.php" class="nav-link">
-                                        <i class="fas fa-cog me-1"></i>Admin
+                                        <i class="fas fa-user-shield me-1"></i> <?php echo $_SESSION['nombre']; ?>
+                                        <span class="badge bg-primary ms-1">Admin</span>
+                                    </a>
+                                </li>
+                            <?php else: ?>
+                                <!-- Usuario normal -->
+                                <li class="nav-item">
+                                    <a href="../user/panel.php" class="nav-link">
+                                        <i class="fas fa-user me-1"></i> <?php echo $_SESSION['nombre']; ?>
                                     </a>
                                 </li>
                             <?php endif; ?>

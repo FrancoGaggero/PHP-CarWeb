@@ -150,13 +150,10 @@ foreach($stats_queries as $key => $query) {
                     
                     <!-- Tab: Gestionar Publicaciones -->
                     <div class="tab-pane fade show active" id="publicaciones" role="tabpanel">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="mb-4">
                             <h5 class="mb-0">
                                 <i class="fas fa-car me-2"></i>Gestión de Publicaciones
                             </h5>
-                            <a href="alta/alta_publicacion.php" class="btn btn-success">
-                                <i class="fas fa-plus me-2"></i>Nueva Publicación
-                            </a>
                         </div>
                         
                         <div class="table-responsive">
@@ -278,9 +275,10 @@ foreach($stats_queries as $key => $query) {
                                             <table class="table table-sm">
                                                 <thead>
                                                     <tr>
+                                                        <th>ID</th>
                                                         <th>Categoría</th>
                                                         <th>Publicaciones</th>
-                                                        <th>Acciones</th>
+                                                        <th>Estado</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -295,31 +293,27 @@ foreach($stats_queries as $key => $query) {
                                                     while($cat = mysqli_fetch_assoc($cat_result)):
                                                     ?>
                                                     <tr>
-                                                        <td><?php echo $cat['nombre']; ?></td>
+                                                        <td><strong>#<?php echo $cat['id_categoria_vehiculo']; ?></strong></td>
                                                         <td>
-                                                            <span class="badge bg-info">
-                                                                <?php echo $cat['total_publicaciones']; ?>
+                                                            <span class="badge bg-primary fs-6">
+                                                                <?php echo $cat['nombre']; ?>
                                                             </span>
                                                         </td>
                                                         <td>
-                                                            <div class="btn-group btn-group-sm">
-                                                                <a href="modi/mod_cat.php?id=<?php echo $cat['id_categoria_vehiculo']; ?>" 
-                                                                   class="btn btn-outline-warning" title="Editar">
-                                                                    <i class="fas fa-edit"></i>
-                                                                </a>
-                                                                <?php if($cat['total_publicaciones'] == 0): ?>
-                                                                <a href="baja/eliminar_cat.php?id=<?php echo $cat['id_categoria_vehiculo']; ?>" 
-                                                                   class="btn btn-outline-danger" title="Eliminar"
-                                                                   onclick="return confirm('¿Estás seguro de eliminar esta categoría?')">
-                                                                    <i class="fas fa-trash"></i>
-                                                                </a>
-                                                                <?php else: ?>
-                                                                <button type="button" class="btn btn-outline-secondary" 
-                                                                        disabled title="No se puede eliminar (tiene publicaciones)">
-                                                                    <i class="fas fa-ban"></i>
-                                                                </button>
-                                                                <?php endif; ?>
-                                                            </div>
+                                                            <span class="badge bg-info">
+                                                                <?php echo $cat['total_publicaciones']; ?> vehículos
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <?php if($cat['total_publicaciones'] > 0): ?>
+                                                                <span class="badge bg-success">
+                                                                    <i class="fas fa-check me-1"></i>Activa
+                                                                </span>
+                                                            <?php else: ?>
+                                                                <span class="badge bg-secondary">
+                                                                    <i class="fas fa-pause me-1"></i>Sin uso
+                                                                </span>
+                                                            <?php endif; ?>
                                                         </td>
                                                     </tr>
                                                     <?php endwhile; ?>

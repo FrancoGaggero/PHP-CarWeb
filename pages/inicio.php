@@ -22,9 +22,12 @@ include_once("../components/include/header.php");
                 <i class="fas fa-sign-in-alt"></i>Iniciar Sesión
             </a>
         <?php else: ?>
-            <a href="../user/alta/nueva_publicacion.php" class="btn btn-success btn-lg me-3">
-                <i class="fas fa-plus"></i>Publicar Vehículo
-            </a>
+            <?php if($_SESSION['fk_tipo_usuario'] != 1): ?>
+                <!-- Solo usuarios normales pueden publicar -->
+                <a href="../user/alta/nueva_publicacion.php" class="btn btn-success btn-lg me-3">
+                    <i class="fas fa-plus"></i>Publicar Vehículo
+                </a>
+            <?php endif; ?>
             <a href="#vehiculos-disponibles" class="btn btn-outline-primary btn-lg">
                 <i class="fas fa-search"></i>Ver Vehículos
             </a>
